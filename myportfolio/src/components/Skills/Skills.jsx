@@ -8,7 +8,7 @@ export const Skills = () => {
       <div className="page-width">
         <div className="section-heading">
           <div>
-            <span className="section-index">02 / TOOLKIT</span>
+            <span className="section-index">03 / TOOLKIT</span>
             <h2 className="section-title">Tools I use to build and understand systems.</h2>
             <p className="section-lead">
               Grouped by the kind of engineering work they support, rather than
