@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { ArrowUpRight, ExternalLink, Github, X } from "lucide-react";
 import { projects } from "../../constants";
 
@@ -59,7 +59,7 @@ const architectureLayouts = {
 const ArchitectureDiagram = ({ type, projectId }) => {
   const layout = architectureLayouts[type];
   if (!layout) return null;
-  const arrowId = "diagram-arrow-" + projectId;
+  const arrowId = "diagram-arrow-" + projectId + "-" + useId().replace(/:/g, "");
 
   return (
     <svg
