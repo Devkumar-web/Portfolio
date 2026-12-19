@@ -1260,3 +1260,129 @@ button {
     font-size: 38px;
   }
 }
+
+
+/* Structured engineering case studies inside project details */
+.case-study {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.case-study-kicker {
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.case-study-architecture {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(168, 230, 193, 0.055), transparent 70%),
+    rgba(255, 255, 255, 0.018);
+}
+
+.case-study-architecture .architecture-diagram {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  max-height: 170px;
+  flex: none;
+  margin: 0 auto;
+}
+
+.case-study-architecture .diagram-node-label {
+  font-size: 8px;
+}
+
+.case-study-caption {
+  color: var(--subtle);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.case-study-section {
+  min-width: 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.case-study-section h4,
+.case-study-tradeoffs h4 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.025em;
+}
+
+.case-study-section p,
+.case-study-tradeoffs p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.case-study-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study-list li {
+  position: relative;
+  padding-left: 14px;
+  color: #c3cdd3;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.case-study-list li::before {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.case-study-tradeoffs {
+  padding: 14px 15px;
+  border: 1px solid rgba(168, 230, 193, 0.18);
+  border-left: 2px solid rgba(168, 230, 193, 0.65);
+  border-radius: 9px;
+  background: rgba(168, 230, 193, 0.035);
+}
+
+@media (max-width: 560px) {
+  .case-study-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .case-study-architecture {
+    padding-inline: 9px;
+  }
+
+  .case-study-architecture .architecture-diagram {
+    max-height: 130px;
+  }
+}
