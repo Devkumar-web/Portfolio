@@ -1,117 +1,92 @@
-import React , {useState, useRef} from 'react'
+import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { ArrowUpRight, Github, Linkedin, Mail, Send } from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 export const Contact = () => {
-  const form = useRef();
-  const [isSent, setIsSent] = useState(false);
+  const form = useRef(null);
+  const [isSending, setIsSending] = useState(false);
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+  const sendEmail = async (event) => {
+    event.preventDefault();
+    if (!form.current || isSending) return;
 
-    emailjs
-      .sendForm(
-        "service_fepfmm8",  // Replace with your EmailJS Service ID
-        "template_q5n3e8s",  // Replace with your EmailJS Template ID
+    setIsSending(true);
+    try {
+      await emailjs.sendForm(
+        "service_fepfmm8",
+        "template_q5n3e8s",
         form.current,
-        "lqZc4Sw061CUjhU2l"  // Replace with your EmailJS Public Key
-      )
-      .then(
-        () => {
-          setIsSent(true);
-          form.current.reset(); // Reset form fields after sending
-          toast.success("Message sent successfully! ", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        },
-        (error) => {
-          console.error("Error sending message:", error);
-          toast.error("Failed to send message. Please try again.", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        }
+        "lqZc4Sw061CUjhU2l"
       );
+      form.current.reset();
+      toast.success("Message sent successfully.", { theme: "dark" });
+    } catch (error) {
+      console.error("Error sending message:", error);
+      toast.error("Could not send your message. Please try again.", { theme: "dark" });
+    } finally {
+      setIsSending(false);
+    }
   };
+
   return (
-    <section
-      id="contact"
-      className="flex flex-col items-center justify-center pt-24 px-[12vw] md:px-[7vw] lg:px-[20vw]"
-    >
-      {/* Toast Container */}
-      <ToastContainer />
+    <section id="contact" className="section">
+      <ToastContainer position="top-right" autoClose={3000} />
+      <div className="page-width">
+        <div className="section-heading">
+          <div>
+            <span className="section-index">04 / CONTACT</span>
+            <h2 className="section-title">Have a useful problem to solve?</h2>
+            <p className="section-lead">
+              I’m open to software engineering opportunities, technical discussions
+              and collaborations on thoughtful engineering projects.
+            </p>
+          </div>
+        </div>
 
-      {/* Section Title */}
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-[black]">CONTACT</h2>
-        <div className="w-48 h-1 bg-gray-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-          I’d love to hear from you—reach out for any opportunities or questions!
-        </p>
-      </div>
+        <div className="contact-layout">
+          <div className="contact-copy">
+            <p>
+              The best way to reach me is by email or LinkedIn. You can also
+              explore my code and ongoing work on GitHub.
+            </p>
+            <div className="contact-links">
+              <a href="mailto:devkrajput498@gmail.com">
+                <Mail size={17} /> Email me <ArrowUpRight size={14} />
+              </a>
+              <a href="https://www.linkedin.com/in/here-is-dev007/" target="_blank" rel="noreferrer">
+                <Linkedin size={17} /> LinkedIn <ArrowUpRight size={14} />
+              </a>
+              <a href="https://github.com/Devkumar-web" target="_blank" rel="noreferrer">
+                <Github size={17} /> GitHub <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </div>
 
-      {/* Contact Form */}
-      <div className="mt-1 w-full max-w-md bg-[white] p-6 rounded-lg shadow-lg border border-gray-700">
-        <h3 className="text-xl font-semibold text-[black] text-center">
-          Connect With Me <span className="ml-1"></span>
-        </h3>
-
-        <form ref={form} onSubmit={sendEmail} className="mt-4 flex flex-col space-y-4">
-          <input
-            type="email"
-            name="user_email"
-            placeholder="Your Email"
-            required
-            className="w-full p-3 rounded-md bg-[white] text-black border border-gray-400 focus:outline-none focus:border-black"
-          />
-          <input
-            type="text"
-            name="user_name"
-            placeholder="Your Name"
-            required
-            className="w-full p-3 rounded-md bg-[white] text-black border border-gray-400 focus:outline-none focus:border-black"
-          />
-          <input
-            type="text"
-            name="subject"
-            placeholder="Subject"
-            required
-            className="w-full p-3 rounded-md bg-[white] text-black border border-gray-400 focus:outline-none focus:border-black"
-          />
-          <textarea
-            name="message"
-            placeholder="Message"
-            rows="4"
-            required
-            className="w-full p-3 rounded-md bg-[white] text-black border border-gray-400 focus:outline-none focus:border-black"
-          />
-          
-          {/* Send Button */}
-          <button
-            type="submit"
-            className="w-full bg-gradient-to-r py-3 text-white font-semibold rounded-md hover:opacity-90 transition "
-            // className="inline-block text-white py-3 px-8 rounded-full mt-5 text-lg font-bold transition duration-300 transform hover:scale-105"
-            style={{
-              background: 'linear-gradient(90deg, gray, black)',
-              boxShadow: '0 0 2px #gray, 0 0 2px #gray, 0 0 40px gray',
-            }}
-          >
-            Send
-          </button>
-        </form>
+          <form ref={form} onSubmit={sendEmail} className="contact-form">
+            <div className="form-field">
+              <label htmlFor="contact-name">Name</label>
+              <input id="contact-name" type="text" name="user_name" placeholder="Your name" required />
+            </div>
+            <div className="form-field">
+              <label htmlFor="contact-email">Email</label>
+              <input id="contact-email" type="email" name="user_email" placeholder="you@example.com" required />
+            </div>
+            <div className="form-field">
+              <label htmlFor="contact-subject">Subject</label>
+              <input id="contact-subject" type="text" name="subject" placeholder="What would you like to discuss?" required />
+            </div>
+            <div className="form-field">
+              <label htmlFor="contact-message">Message</label>
+              <textarea id="contact-message" name="message" placeholder="Tell me a little about it..." required />
+            </div>
+            <button className="form-submit" type="submit" disabled={isSending}>
+              {isSending ? "Sending..." : "Send message"} <Send size={15} />
+            </button>
+          </form>
+        </div>
       </div>
     </section>
-  )
-}
+  );
+};
