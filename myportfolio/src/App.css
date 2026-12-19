@@ -1558,3 +1558,93 @@ body {
     font-size: 25px;
   }
 }
+
+
+/* Compact, evidence-led engineering highlights */
+.engineering-highlights {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent 78%);
+}
+.engineering-highlight-list { border-top: 1px solid var(--border-strong); }
+.engineering-highlight {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  gap: 22px;
+  padding: 27px 0 29px;
+  border-bottom: 1px solid var(--border);
+}
+.engineering-highlight-number {
+  padding-top: 3px;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.engineering-highlight-content { max-width: 850px; }
+.engineering-highlight-project {
+  margin-bottom: 9px;
+  color: var(--subtle);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.engineering-highlight-content h3 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(19px, 2.1vw, 24px);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+.engineering-highlight-content > p {
+  max-width: 790px;
+  margin: 10px 0 15px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.engineering-evidence {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 13px;
+  padding: 12px 14px;
+  border-left: 2px solid rgba(168, 230, 193, 0.62);
+  background: rgba(168, 230, 193, 0.035);
+}
+.engineering-evidence span {
+  padding-top: 2px;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+.engineering-evidence p {
+  margin: 0;
+  color: #c5d0d5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.engineering-highlight-content > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  transition: color 150ms ease;
+}
+.engineering-highlight-content > a:hover { color: var(--accent); }
+@media (max-width: 600px) {
+  .engineering-highlight {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+    padding: 23px 0;
+  }
+  .engineering-evidence {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
