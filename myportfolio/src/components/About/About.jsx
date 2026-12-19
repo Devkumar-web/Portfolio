@@ -1,86 +1,77 @@
-import React from 'react';
-import { TypeAnimation } from 'react-type-animation';
-import Tilt from 'react-parallax-tilt';
+import React from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import profileImg from "../../assets/profile.png";
 
-
-
-
+const proofPoints = [
+  { value: "342,732", label: "SvcGuard lifecycle traces verified" },
+  { value: "29 / 29", label: "LedgerForge test suites passing" },
+  { value: "2 of 3", label: "Verified artifact replicas per cache object" },
+];
 
 export const About = () => {
   return (
-    <section
-      id="about"
-      className="pt-4 px-[7vw] md:px-[7vw] lg:px-[14vw] font-sans mt-16 md:mt-24 lg:mt-16"
-    >
-      <div className="flex flex-col-reverse md:flex-row justify-between items-center">
-        {/* Left Side */}
-        <div className="md:w-1/2 text-center md:text-left mt-8 md:mt-0">
-          {/* Greeting */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[gray] mb-2 leading-tight">
-            Hi, I am
-          </h1>
-          {/* Name */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#2c3e50] mb-4 leading-tight">
-            Dev Kumar
-          </h2>
-          {/* Skills Heading with Typing Effect */}
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 leading-tight">
-            <span className="text-[gray]">I am a </span>
-            <TypeAnimation
-              sequence={[
-                'Fullstack Developer',
-                2000,
-                'Problem Solver',
-                2000,
-                'Software Engineer',
-                2000,
-                'AI Enthusiast',
-                2000,
-              ]}
-              speed={50}
-              wrapper="span"
-              repeat={Infinity}
-              cursor={true}
-              style={{ display: 'inline-block', color: 'black' }}
-            />
+    <section id="about" className="hero-section">
+      <div className="page-width">
+        <div className="hero-layout">
+          <div className="hero-copy">
+            <div className="eyebrow">
+              <span className="status-dot" />
+              M.Tech Computer Science · IIIT Bangalore
+            </div>
 
-          </h3>
-          {/* About Me Paragraph */}
-          <p className="text-base sm:text-lg md:text-lg text-[#34495e] mb-10 mt-8 leading-relaxed font-semibold">
-           Aspiring Web Developer passionate about crafting robust and user-centric web solutions. Leveraging a strong understanding of Data Structures & Algorithms (DSA) and proficiency in modern web development frameworks to solve complex problems and deliver high-quality code.
-          </p>
-          {/* Resume Button */}
-          <a
-            href="https://drive.google.com/file/d/1d8ScDqzSv-joCi2B8kQjPQaN6mziuvBy/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-white py-3 px-8 rounded-full mt-5 text-lg font-bold transition duration-300 transform hover:scale-105"
-            style={{
-              background: 'linear-gradient(90deg, gray, black)',
-              boxShadow: '0 0 2px #gray, 0 0 2px #gray, 0 0 40px gray',
-            }}
-          >
-            DOWNLOAD CV
-          </a>
+            <h1 className="hero-title">
+              I build software that works <span className="accent">beyond the happy path.</span>
+            </h1>
+
+            <p className="hero-description">
+              I’m Dev Kumar, a computer science postgraduate focused on backend
+              engineering, systems programming and dependable software. I enjoy
+              understanding how systems behave under load, failure and real-world
+              constraints — then turning that understanding into working software.
+            </p>
+
+            <div className="hero-actions">
+              <a className="button-primary" href="#projects">
+                Explore selected work <ArrowDown size={15} />
+              </a>
+              <a
+                className="button-secondary"
+                href="https://drive.google.com/file/d/1d8ScDqzSv-joCi2B8kQjPQaN6mziuvBy/view?usp=sharing"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Download resume <ArrowUpRight size={15} />
+              </a>
+            </div>
+
+            <div className="hero-meta">
+              <span><strong>Focus</strong> Backend · Systems · Infrastructure</span>
+              <span><strong>Based in</strong> Bengaluru, India</span>
+            </div>
+          </div>
+
+          <div className="hero-visual">
+            <div className="portrait-frame">
+              <img src={profileImg} alt="Portrait of Dev Kumar" loading="eager" decoding="async" />
+            </div>
+            <div className="portrait-note">
+              <small>Engineering interest</small>
+              <strong>Reliable systems & useful software</strong>
+            </div>
+          </div>
         </div>
-        {/* Right Side */}
-        <div className="md:w-1/2 flex justify-center md:justify-end">
-          <Tilt
-            className="w-48 h-48 sm:w-64 sm:h-64 md:w-[24rem] md:h-[24rem] border-1 border-gray-800 rounded-full"
-            tiltMaxAngleX={0}
-            tiltMaxAngleY={0}
-            perspective={1000}
-            scale={1.05}
-            transitionSpeed={1000}
-            gyroscope={true}
-          >
-            <img
-              src={profileImg}
-              alt="Dev Kumar"
-              className="w-full h-full rounded-full object-cover drop-shadow-[0_10px_20px_rgba(114,114,114,0.7)]"
-            />
-          </Tilt>
+
+        <div className="proof-strip" aria-label="Selected engineering evidence">
+          <div className="proof-intro">
+            <span className="section-index">SELECTED EVIDENCE</span>
+            <p>Measured work, not just a list of tools.</p>
+          </div>
+          {proofPoints.map((point) => (
+            <div className="proof-point" key={point.label}>
+              <strong>{point.value}</strong>
+              <span>{point.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

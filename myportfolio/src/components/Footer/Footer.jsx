@@ -1,68 +1,37 @@
-import React from 'react'
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
-import { SiLeetcode } from "react-icons/si";
-import { FaHashnode } from "react-icons/fa6";
+import React from "react";
+import { ArrowUp, Code, Github, Linkedin } from "lucide-react";
 
 export const Footer = () => {
-  // Smooth scroll function
-  const handleScroll = (sectionId) => {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="mt-12 text-[gray] border-t border-gray-300 py-8 px-[12vw] md:px-[7vw] lg:px-[20vw]">
-      <div className="container mx-auto text-center">
-        {/* Name / Logo */}
-        <h2 className="text-xl font-semibold text-black">DEV KUMAR</h2>
-
-        {/* Navigation Links - Responsive */}
-        <nav className="flex flex-wrap justify-center space-x-4 sm:space-x-6 mt-4">
-          {[
-            { name: "About", id: "about" },
-            { name: "Skills", id: "skills" },
-            { name: "Projects", id: "projects" },
-            { name: "Testimonials", id: "testimonials" },
-            { name: "Education", id: "education" },
-          ].map((item, index) => (
-            <button
-              key={index}
-              onClick={() => handleScroll(item.id)}
-              className="hover:text-black text-sm sm:text-base my-1"
-            >
-              {item.name}
-            </button>
-          ))}
-        </nav>
-
-        {/* Social Media Icons - Responsive */}
-        <div className="flex flex-wrap justify-center space-x-4 mt-6">
-          {[
-            { icon: <FaHashnode />, link: "https://hashnode.com/@Devishere" },
-            { icon: <FaTwitter />, link: "https://x.com/DevKuma89723731" },
-            { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/here-is-dev007/" },
-            { icon: <FaInstagram />, link: "https://www.instagram.com/x_ceps_/" },
-            { icon: <SiLeetcode />, link: "https://leetcode.com/u/devnoobishere/" },
-            
-          ].map((item, index) => (
-            <a
-              key={index}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl hover:text-black transition-transform transform hover:scale-110"
-            >
-              {item.icon}
-            </a>
-          ))}
+    <footer className="site-footer">
+      <div className="page-width footer-inner">
+        <div>
+          <div className="footer-brand">DEV KUMAR</div>
+          <div className="footer-copy">© {currentYear} · Built with care and curiosity.</div>
         </div>
 
-        {/* Copyright Text */}
-        <p className="text-sm text-black mt-6">
-          © 2025 Dev kumar. All rights reserved.
-        </p>
+        <div className="footer-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div className="footer-links">
+          <a href="https://github.com/Devkumar-web" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <Github size={16} />
+          </a>
+          <a href="https://www.linkedin.com/in/here-is-dev007/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <Linkedin size={16} />
+          </a>
+          <a href="https://codolio.com/profile/devkumar_" target="_blank" rel="noreferrer" aria-label="Codolio coding profile">
+            <Code size={16} />
+          </a>
+          <a href="#about" aria-label="Back to top"><ArrowUp size={16} /></a>
+        </div>
       </div>
     </footer>
-  )
-}
+  );
+};
