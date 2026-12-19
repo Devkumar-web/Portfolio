@@ -4,6 +4,121 @@ import { projects } from "../../constants";
 
 const filters = ["All work", "Systems", "Infrastructure", "AI / ML", "Full stack"];
 
+const architectureLayouts = {
+  "build-cache": {
+    label: "Bazel client sends actions to a metadata gateway, which coordinates three artifact storage nodes.",
+    nodes: [
+      { x: 8, y: 40, w: 55, h: 30, label: "BAZEL" },
+      { x: 86, y: 40, w: 75, h: 30, label: "GATEWAY" },
+      { x: 215, y: 8, w: 75, h: 24, label: "STORE A" },
+      { x: 215, y: 44, w: 75, h: 24, label: "STORE B" },
+      { x: 215, y: 80, w: 75, h: 24, label: "STORE C" },
+    ],
+    edges: ["M63 55 H84", "M161 55 H185 V20 H213", "M161 55 H213", "M161 55 H185 V92 H213"],
+  },
+  "embedding-server": {
+    label: "HTTP requests pass through a Python gateway to a C++ scheduler and ONNX inference runtime.",
+    nodes: [
+      { x: 5, y: 42, w: 52, h: 30, label: "HTTP" },
+      { x: 75, y: 42, w: 70, h: 30, label: "PYTHON" },
+      { x: 164, y: 42, w: 55, h: 30, label: "C++" },
+      { x: 239, y: 42, w: 55, h: 30, label: "ONNX" },
+    ],
+    edges: ["M57 57 H73", "M145 57 H162", "M219 57 H237"],
+  },
+  svcguard: {
+    label: "SvcGuard supervises worker processes through watchdog monitoring and recovery policy.",
+    nodes: [
+      { x: 8, y: 41, w: 68, h: 30, label: "GUARD" },
+      { x: 115, y: 10, w: 72, h: 26, label: "WATCH" },
+      { x: 115, y: 75, w: 72, h: 26, label: "POLICY" },
+      { x: 225, y: 10, w: 66, h: 26, label: "WORKER 1" },
+      { x: 225, y: 43, w: 66, h: 26, label: "WORKER 2" },
+      { x: 225, y: 76, w: 66, h: 26, label: "WORKER 3" },
+    ],
+    edges: [
+      "M76 56 H94 V23 H113",
+      "M76 56 H94 V88 H113",
+      "M187 23 H207 V23 H223",
+      "M187 23 H207 V56 H223",
+      "M187 88 H207 V89 H223",
+    ],
+  },
+  ledgerforge: {
+    label: "LedgerForge processes socket requests through idempotency checks, a write-ahead journal and durable account state.",
+    nodes: [
+      { x: 7, y: 42, w: 54, h: 30, label: "SOCKET" },
+      { x: 78, y: 42, w: 66, h: 30, label: "IDEMP." },
+      { x: 161, y: 42, w: 52, h: 30, label: "WAL" },
+      { x: 230, y: 42, w: 60, h: 30, label: "STATE" },
+    ],
+    edges: ["M61 57 H76", "M144 57 H159", "M213 57 H228"],
+  },
+};
+
+const ArchitectureDiagram = ({ type, projectId }) => {
+  const layout = architectureLayouts[type];
+  if (!layout) return null;
+  const arrowId = "diagram-arrow-" + projectId;
+
+  return (
+    <svg
+      className="architecture-diagram"
+      viewBox="0 0 300 112"
+      role="img"
+      aria-label={layout.label}
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <defs>
+        <marker
+          id={arrowId}
+          markerWidth="5"
+          markerHeight="5"
+          refX="4"
+          refY="2.5"
+          orient="auto"
+        >
+          <path d="M0 0 L5 2.5 L0 5 Z" className="diagram-arrowhead" />
+        </marker>
+      </defs>
+      {layout.edges.map((edge, index) => (
+        <path
+          key={index}
+          d={edge}
+          className="diagram-edge"
+          markerEnd={`url(#${arrowId})`}
+        />
+      ))}
+      {layout.nodes.map((node, index) => (
+        <g key={node.label + index}>
+          <rect
+            x={node.x}
+            y={node.y}
+            width={node.w}
+            height={node.h}
+            rx="6"
+            className={index === 0 ? "diagram-node-bg diagram-node-primary" : "diagram-node-bg"}
+          />
+          <text
+            x={node.x + node.w / 2}
+            y={node.y + node.h / 2 + 3}
+            textAnchor="middle"
+            className="diagram-node-label"
+          >
+            {node.label}
+          </text>
+        </g>
+      ))}
+      {type === "ledgerforge" && (
+        <text x="187" y="91" textAnchor="middle" className="diagram-footnote">REPLAY ON RECOVERY</text>
+      )}
+      {type === "embedding-server" && (
+        <text x="182" y="91" textAnchor="middle" className="diagram-footnote">CPU BATCHED INFERENCE</text>
+      )}
+    </svg>
+  );
+};
+
 const ProjectArtwork = ({ project, index }) => (
   <div className={"project-art project-art--" + project.visual}>
     <div className="art-topline">
@@ -12,13 +127,15 @@ const ProjectArtwork = ({ project, index }) => (
     </div>
     <div className="art-center">
       <span className="art-mark">{project.mark}</span>
-      <div className="art-diagram" aria-hidden="true">
-        <span className="art-node">IN</span>
-        <span className="art-link" />
-        <span className="art-node">SYS</span>
-        <span className="art-link" />
-        <span className="art-node">OUT</span>
-      </div>
+      {project.diagram ? (
+        <ArchitectureDiagram type={project.diagram} projectId={project.id} />
+      ) : (
+        <div className="art-diagram" aria-hidden="true">
+          <span className="art-node">APP</span>
+          <span className="art-link" />
+          <span className="art-node">WEB</span>
+        </div>
+      )}
     </div>
     <div className="art-bottomline">
       <span>{project.visualLabel}</span>
