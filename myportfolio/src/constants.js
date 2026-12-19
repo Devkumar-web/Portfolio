@@ -47,7 +47,7 @@ export const education = [
     img: bbdit,
     school: "BBDIT, Ghaziabad",
     date: "September 2022 – August 2026",
-    grade: "CGPA: 8.0",
+    grade: "CGPA: 7.99",
     degree: "Bachelor of Technology · Computer Science",
   },
 ];
