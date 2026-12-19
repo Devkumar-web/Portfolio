@@ -1386,3 +1386,58 @@ button {
     max-height: 130px;
   }
 }
+
+
+/* Slightly larger, more comfortable typography */
+body {
+  font-size: 16px;
+}
+
+.nav-links a { font-size: 14px; }
+.brand { font-size: 15px; }
+.eyebrow { font-size: 13px; }
+.hero-description { font-size: 18px; }
+.hero-meta { font-size: 13px; }
+.button-primary,
+.button-secondary { font-size: 14px; }
+.section-index { font-size: 12px; }
+.section-lead { font-size: 15px; }
+.filter-button { font-size: 13px; }
+.project-meta { font-size: 11px; }
+.project-title { font-size: 21px; }
+.project-description { font-size: 14px; }
+.tag { font-size: 11px; }
+.project-link,
+.details-button { font-size: 13px; }
+.skill-group h3 { font-size: 17px; }
+.skill-group p { font-size: 13px; }
+.skill-item { font-size: 12px; }
+.education-date { font-size: 11px; }
+.education-degree { font-size: 15px; }
+.education-school { font-size: 13px; }
+.education-grade { font-size: 11px; }
+.contact-copy p { font-size: 15px; }
+.contact-links a { font-size: 14px; }
+.form-field label { font-size: 12px; }
+.form-field input,
+.form-field textarea { font-size: 14px; }
+.form-submit { font-size: 13px; }
+.footer-copy,
+.footer-links a { font-size: 12px; }
+.modal-description { font-size: 14px; }
+.modal-content h4 { font-size: 13px; }
+.highlight-list li { font-size: 13px; }
+.scope-note { font-size: 12px; }
+.case-study-kicker { font-size: 11px; }
+.case-study-caption { font-size: 11px; }
+.case-study-section h4,
+.case-study-tradeoffs h4 { font-size: 13px; }
+.case-study-section p,
+.case-study-tradeoffs p { font-size: 13px; }
+.case-study-list li { font-size: 12px; }
+
+@media (max-width: 700px) {
+  .hero-description { font-size: 16px; }
+  .section-lead { font-size: 14px; }
+  .project-description { font-size: 14px; }
+}
