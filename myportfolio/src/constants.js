@@ -152,28 +152,6 @@ export const projects = [
   },
   {
     id: 5,
-    title: "Vehicle Type Classification",
-    category: "AI / ML",
-    visual: "ml",
-    mark: "ML",
-    visualLabel: "IMAGE CLASSIFICATION",
-    visualFoot: "DATA · FEATURES · PREDICTION",
-    featured: false,
-    description:
-      "A machine-learning project focused on classifying vehicle images into vehicle categories. The public implementation link and evaluation details still need to be attached.",
-    tags: ["Python", "Machine learning", "Image classification"],
-    highlights: [
-      "The project explores a vehicle-type image-classification workflow.",
-      "Dataset details, model architecture and evaluation metrics should be added from the final notebook or repository.",
-    ],
-    scopeNote:
-      "No accuracy, dataset size or model-performance figures are shown because a public project source was not available to verify them.",
-    github: null,
-    demo: null,
-    linkNote: "Repository link to be added",
-  },
-  {
-    id: 6,
     title: "PrepWise",
     category: "AI / ML",
     visual: "product",
@@ -195,7 +173,7 @@ export const projects = [
     demoLabel: "Live application",
   },
   {
-    id: 7,
+    id: 6,
     title: "PieChat",
     category: "Full stack",
     visual: "product",
@@ -215,7 +193,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 8,
+    id: 7,
     title: "Custom Chess Game",
     category: "Full stack",
     visual: "product",
