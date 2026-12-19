@@ -1180,3 +1180,83 @@ button {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* Project-specific architecture visuals */
+.architecture-diagram {
+  display: block;
+  width: min(64%, 286px);
+  height: 104px;
+  flex: 0 1 286px;
+  margin-left: auto;
+  overflow: visible;
+}
+
+.diagram-edge {
+  fill: none;
+  stroke: var(--art-accent);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.78;
+}
+
+.diagram-arrowhead {
+  fill: var(--art-accent);
+}
+
+.diagram-node-bg {
+  fill: rgba(8, 13, 17, 0.72);
+  stroke: var(--art-accent);
+  stroke-width: 1;
+  stroke-opacity: 0.65;
+}
+
+.diagram-node-primary {
+  fill: color-mix(in srgb, var(--art-accent) 12%, #0b0e11);
+  stroke-opacity: 0.95;
+}
+
+.diagram-node-label {
+  fill: #dce6e9;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.diagram-footnote {
+  fill: var(--art-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  opacity: 0.88;
+}
+
+.portrait-frame {
+  transform: rotate(1deg);
+}
+
+.portrait-frame img {
+  filter: grayscale(0.14) saturate(0.78) brightness(0.86) contrast(1.06);
+  object-position: 50% 36%;
+  transform: rotate(-1deg);
+}
+
+@media (max-width: 700px) {
+  .architecture-diagram {
+    width: 64%;
+    height: 94px;
+  }
+}
+
+@media (max-width: 420px) {
+  .architecture-diagram {
+    width: 62%;
+    height: 82px;
+  }
+
+  .art-mark {
+    font-size: 38px;
+  }
+}
