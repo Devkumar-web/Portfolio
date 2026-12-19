@@ -8,7 +8,7 @@ export const Education = () => {
       <div className="page-width">
         <div className="section-heading">
           <div>
-            <span className="section-index">03 / EDUCATION</span>
+            <span className="section-index">04 / EDUCATION</span>
             <h2 className="section-title">Academic foundation.</h2>
             <p className="section-lead">
               Formal study in computer science, supported by a national-level
