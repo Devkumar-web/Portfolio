@@ -1,5 +1,5 @@
 import React from "react";
-import { Github, Linkedin, ArrowUp } from "lucide-react";
+import { ArrowUp, Code, Github, Linkedin } from "lucide-react";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -25,6 +25,9 @@ export const Footer = () => {
           </a>
           <a href="https://www.linkedin.com/in/here-is-dev007/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <Linkedin size={16} />
+          </a>
+          <a href="https://codolio.com/profile/devkumar_" target="_blank" rel="noreferrer" aria-label="Codolio coding profile">
+            <Code size={16} />
           </a>
           <a href="#about" aria-label="Back to top"><ArrowUp size={16} /></a>
         </div>
