@@ -1,205 +1,89 @@
-import React, { useEffect } from 'react'
-import { useState } from 'react';
-import { FiMenu, FiX } from "react-icons/fi";
-import { FaLinkedin, FaGithub, FaInstagram , FaCode} from "react-icons/fa";
-import { FaHashnode } from "react-icons/fa6";
+import React, { useEffect, useState } from "react";
+import { Github, Linkedin, Menu, X } from "lucide-react";
 
+const menuItems = [
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
 
 export const Navbar = () => {
-
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // check scroll and change navbar background
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-
-      const sectionOffsets = menuItems.map(({ id }) => {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          return { id, offsetTop: rect.top };
-        }
-        return null;
-      }).filter(Boolean);
-
-      // find the section closest to top (within view)
-      const currentSection = sectionOffsets.find(
-        section => section.offsetTop >= 0 && section.offsetTop < window.innerHeight / 2
-      );
-
-      if (currentSection) {
-        setActiveSection(currentSection.id);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-
-  // smooth scroll function
-  const handleMenuItemClick = (sectionId) => {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-    setActiveSection(sectionId);
-    setIsOpen(false);
-  };
-
-  const menuItems = [
-    { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
-    // { id: "experience", label: "Experience" },
-    { id: "projects", label: "Projects" },
-    {id:"testimonials", label:"Testimonials"},
-    { id: "education", label: "Education" },
-    {id:"contact", label:"Contact"}
-    
-  ];
-
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-duration-300 px-[7vw]  md:px-[7vw] lg:px-[7vw] ${isScrolled ? "bg-[white] bg-opacity-50 backdrop-blur-md shadow-md border-b-[2px] border-[gray]" : 'bg-[white] border-b-[2px] border-[gray]'}`} >
-      <div className=' py-5 flex justify-between items-center'>
-        {/* logo */}
-        <div className='text-lg font-bold cursor-pointer'>
-          <span className='text-[#34495e] '>&lt; </span>
-          <span className='text-[black]'> DEV </span>
-          <span className='text-[black]'> KUMAR</span>
-          <span className='text-[#34495e]'> /&gt;</span>
-        </div>
+    <header className={"top-nav" + (isScrolled ? " is-scrolled" : "")}>
+      <nav className="nav-inner" aria-label="Main navigation">
+        <a className="brand" href="#about" onClick={closeMenu} aria-label="Dev Kumar home">
+          <span className="brand-mark">DK</span>
+          <span className="brand-name">DEV KUMAR <span>/ SOFTWARE ENGINEER</span></span>
+        </a>
 
-        {/* Desktop menu */}
-        <ul className='hidden md:flex space-x-8 text-[#374151]-400 font-semibold'>
+        <ul className="nav-links">
           {menuItems.map((item) => (
-            <li key={item.id} className={`cursor-pointer hover:text-[#030712] hover:font-bold ${activeSection === item.id ? "text-[black] font-bold" : ""
-              }`} >
-              <button onClick={() => handleMenuItemClick(item.id)}>
-                {item.label}
-              </button>
+            <li key={item.id}>
+              <a href={"#" + item.id}>{item.label}</a>
             </li>
           ))}
         </ul>
 
-
-        {/* social media icons  */}
-
-        <div className='hidden md:flex space-x-4'>
+        <div className="nav-actions">
           <a
+            className="icon-link"
             href="https://github.com/Devkumar-web"
-            target='_blank'
-            rel='noopener noreferrer'
-            className='text-gray hover:text-black'
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub profile"
           >
-            <FaGithub size={24} />
+            <Github size={17} />
           </a>
           <a
+            className="icon-link"
             href="https://www.linkedin.com/in/here-is-dev007/"
-            target='_blank'
-            rel='noopener noreferrer'
-            className='text-gray hover:text-black'
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn profile"
           >
-            <FaLinkedin size={24} />
+            <Linkedin size={17} />
           </a>
-          <a
-            href="https://www.instagram.com/x_ceps_/"
-            target='_blank'
-            rel='noopener noreferrer'
-            className='text-gray hover:text-black'
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((value) => !value)}
           >
-            <FaInstagram size={24} />
-          </a>
-
-          <a
-            href="https://hashnode.com/@Devishere"
-            target='_blank'
-            rel='noopener noreferrer'
-            className='text-gray hover:text-black'
-          >
-            <FaHashnode size={24} />
-          </a>
-           <a
-            href="https://codolio.com/profile/devkumar_"
-            target='_blank'
-            rel='noopener noreferrer'
-            className='text-gray hover:text-black'
-          >
-            <FaCode size={24} />
-          </a>
-
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-
-        {/* Mobile menu icons */}
-
-        <div className='md:hidden'>
-          {
-            isOpen ? (
-              <FiX className='text-3xl text-[black] cursor-pointer'
-                onClick={() => setIsOpen(false)} />
-            ) : (
-              <FiMenu className='text-3xl text-[black] cursor-pointer'
-                onClick={() => setIsOpen(true)} />
-            )
-          }
-
-        </div>
-      </div>
+      </nav>
 
       {isOpen && (
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 w-full bg-[gray] bg-opacity-30 backdrop-filter backdrop-blur-md z-50 shadow-lg md:hidden">
-          <ul className="flex flex-col items-center space-y-4 py-4 text-[black]">
-            {menuItems.map((item) => (
-              <li
-                key={item.id}
-                className={`cursor-pointer hover:text-[black] hover:font-semibold ${activeSection === item.id ? "text-[black] font-semibold" : ""
-                  }`}
-              >
-                <button onClick={() => handleMenuItemClick(item.id)}>
-                  {item.label}
-                </button>
-              </li>
-            ))}
-            <div className="flex space-x-4">
-              <a
-                href="https://github.com/Devkumar-web"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-700 hover:text-black"
-              >
-                <FaGithub size={24} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/here-is-dev007/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-700 hover:text-black"
-              >
-                <FaLinkedin size={24} />
-              </a>
-              <a
-                href="https://www.instagram.com/x_ceps_/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-700 hover:text-black"
-              >
-                <FaInstagram size={24} />
-              </a>
-              <a
-                href="https://codolio.com/profile/devkumar_"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-700 hover:text-black"
-              >
-                <FaCode size={24} />
-              </a>
-            </div>
-          </ul>
+        <div className="mobile-menu">
+          {menuItems.map((item) => (
+            <a key={item.id} href={"#" + item.id} onClick={closeMenu}>
+              {item.label}
+            </a>
+          ))}
+          <a href="https://github.com/Devkumar-web" target="_blank" rel="noreferrer" onClick={closeMenu}>
+            GitHub profile
+          </a>
+          <a href="https://www.linkedin.com/in/here-is-dev007/" target="_blank" rel="noreferrer" onClick={closeMenu}>
+            LinkedIn profile
+          </a>
         </div>
       )}
-    </nav>
-  )
-}
+    </header>
+  );
+};
