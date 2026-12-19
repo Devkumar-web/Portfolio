@@ -175,12 +175,57 @@ const ProjectModal = ({ project, onClose }) => {
         <div className="modal-content">
           <p className="modal-description">{project.description}</p>
 
-          <h4>Engineering highlights</h4>
-          <ul className="highlight-list">
-            {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-          </ul>
+          {project.caseStudy ? (
+            <div className="case-study">
+              <div className="case-study-kicker">ENGINEERING CASE STUDY</div>
 
-          {project.scopeNote && <div className="scope-note">{project.scopeNote}</div>}
+              <div className="case-study-architecture">
+                <ArchitectureDiagram type={project.diagram} projectId={project.id} />
+                <span className="case-study-caption">System flow · simplified view</span>
+              </div>
+
+              <section className="case-study-section case-study-problem">
+                <h4>Problem</h4>
+                <p>{project.caseStudy.problem}</p>
+              </section>
+
+              <section className="case-study-section case-study-architecture-copy">
+                <h4>Architecture</h4>
+                <ul className="case-study-list">
+                  {project.caseStudy.architecture.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </section>
+
+              <div className="case-study-grid">
+                <section className="case-study-section">
+                  <h4>Engineering decisions</h4>
+                  <ul className="case-study-list">
+                    {project.caseStudy.decisions.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </section>
+
+                <section className="case-study-section">
+                  <h4>Validation</h4>
+                  <ul className="case-study-list">
+                    {project.caseStudy.validation.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </section>
+              </div>
+
+              <div className="case-study-tradeoffs">
+                <h4>Trade-offs & scope</h4>
+                <p>{project.caseStudy.tradeoffs}</p>
+              </div>
+            </div>
+          ) : (
+            <>
+              <h4>Implementation highlights</h4>
+              <ul className="highlight-list">
+                {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+              </ul>
+              {project.scopeNote && <div className="scope-note">{project.scopeNote}</div>}
+            </>
+          )}
 
           <h4>Technology</h4>
           <div className="tag-list">
