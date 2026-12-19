@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { ArrowUpRight, Github, Linkedin, Send } from "lucide-react";
+import { ArrowUpRight, Code, Github, Linkedin, Send } from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -40,7 +40,8 @@ export const Contact = () => {
             <h2 className="section-title">Have a useful problem to solve?</h2>
             <p className="section-lead">
               I’m open to software engineering opportunities, technical discussions
-              and collaborations on thoughtful engineering projects.
+              and collaborations on thoughtful engineering projects. You can also
+              explore my problem-solving profile on Codolio.
             </p>
           </div>
         </div>
@@ -57,6 +58,9 @@ export const Contact = () => {
               </a>
               <a href="https://github.com/Devkumar-web" target="_blank" rel="noreferrer">
                 <Github size={17} /> GitHub <ArrowUpRight size={14} />
+              </a>
+              <a href="https://codolio.com/profile/devkumar_" target="_blank" rel="noreferrer">
+                <Code size={17} /> Codolio · Coding profile <ArrowUpRight size={14} />
               </a>
             </div>
           </div>
