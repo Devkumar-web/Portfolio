@@ -45,7 +45,7 @@ export const About = () => {
 
         <div className="hero-visual">
           <div className="portrait-frame">
-            <img src={profileImg} alt="Portrait of Dev Kumar" />
+            <img src={profileImg} alt="Portrait of Dev Kumar" loading="eager" decoding="async" />
           </div>
           <div className="portrait-note">
             <small>Currently building</small>
