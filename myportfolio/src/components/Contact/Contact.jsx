@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { ArrowUpRight, Github, Linkedin, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Send } from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -48,13 +48,10 @@ export const Contact = () => {
         <div className="contact-layout">
           <div className="contact-copy">
             <p>
-              The best way to reach me is by email or LinkedIn. You can also
-              explore my code and ongoing work on GitHub.
+              Use the contact form or connect with me through LinkedIn. You can
+              also explore my code and ongoing work on GitHub.
             </p>
             <div className="contact-links">
-              <a href="mailto:devkrajput498@gmail.com">
-                <Mail size={17} /> Email me <ArrowUpRight size={14} />
-              </a>
               <a href="https://www.linkedin.com/in/here-is-dev007/" target="_blank" rel="noreferrer">
                 <Linkedin size={17} /> LinkedIn <ArrowUpRight size={14} />
               </a>
