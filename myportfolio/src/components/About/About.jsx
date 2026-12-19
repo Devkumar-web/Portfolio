@@ -36,7 +36,7 @@ export const About = () => {
               </a>
               <a
                 className="button-secondary"
-                href="https://drive.google.com/file/d/1d8ScDqzSv-joCi2B8kQjPQaN6mziuvBy/view?usp=sharing"
+                href="https://drive.google.com/file/d/12iyX98qthmGT-vf0R3WulWh8KXZa9qT-/view?usp=sharing"
                 target="_blank"
                 rel="noreferrer"
               >
