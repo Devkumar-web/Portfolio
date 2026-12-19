@@ -74,7 +74,7 @@ export const projects = [
     scopeNote:
       "The documented deployment uses one metadata gateway and trusted private networking. New replicated writes require both designated storage nodes to acknowledge.",
     github: "https://github.com/Devkumar-web/Replicated-Build-Cache-for-Bazel",
-    demo: "https://github.com/Devkumar-web/Replicated-Build-Cache-for-Bazel/blob/main/evidence/demo/report.html",
+    demo: "https://github.com/Devkumar-web/Replicated-Build-Cache-for-Bazel/blob/main/docs/guide.md",
     demoLabel: "Recorded demo report",
   },
   {
