@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Github, Linkedin, Menu, X } from "lucide-react";
+import { Code, Github, Linkedin, Menu, X } from "lucide-react";
 
 const menuItems = [
   { id: "about", label: "About" },
@@ -50,6 +50,16 @@ export const Navbar = () => {
           </a>
           <a
             className="icon-link"
+            href="https://codolio.com/profile/devkumar_"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Codolio coding profile"
+            title="Codolio coding profile"
+          >
+            <Code size={17} />
+          </a>
+          <a
+            className="icon-link"
             href="https://www.linkedin.com/in/here-is-dev007/"
             target="_blank"
             rel="noreferrer"
@@ -78,6 +88,9 @@ export const Navbar = () => {
           ))}
           <a href="https://github.com/Devkumar-web" target="_blank" rel="noreferrer" onClick={closeMenu}>
             GitHub profile
+          </a>
+          <a href="https://codolio.com/profile/devkumar_" target="_blank" rel="noreferrer" onClick={closeMenu}>
+            Codolio coding profile
           </a>
           <a href="https://www.linkedin.com/in/here-is-dev007/" target="_blank" rel="noreferrer" onClick={closeMenu}>
             LinkedIn profile
